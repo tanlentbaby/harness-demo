@@ -1,0 +1,25 @@
+pipeline:
+  id: pipeline_tanlentbaby_harness_demo_build_e3f1
+  name: pipeline_tanlentbaby_harness_demo_build_e3f1
+  stages:
+    - name: Validate
+      id: validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Verify Clone
+          id: verify_clone
+          run:
+            shell: bash
+            script: |-
+              echo "Repository cloned successfully"
+              ls -la
+              cat README.md
+  tags:
+    onboarding: "true"
